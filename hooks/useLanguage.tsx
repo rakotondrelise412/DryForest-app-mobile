@@ -1,18 +1,14 @@
-
 import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
+    createContext,
+    useCallback,
+    useContext,
+    useEffect,
+    useState,
+    type ReactNode,
 } from "react";
 
-import type { Locale } from "@/models/animal-category.model";
-import {
-  getSavedLanguage,
-  saveLanguage,
-} from "@/utils/storage";
+import type { Locale } from "@/models/referenceDataType.model";
+import { getSavedLanguage, saveLanguage } from "@/utils/storage";
 
 interface LanguageContextType {
   language: Locale;
@@ -20,17 +16,15 @@ interface LanguageContextType {
   isLanguageLoading: boolean;
 }
 
-const LanguageContext = createContext<
-  LanguageContextType | undefined
->(undefined);
+const LanguageContext = createContext<LanguageContextType | undefined>(
+  undefined,
+);
 
 interface LanguageProviderProps {
   children: ReactNode;
 }
 
-export function LanguageProvider({
-  children,
-}: LanguageProviderProps) {
+export function LanguageProvider({ children }: LanguageProviderProps) {
   const [language, setCurrentLanguage] = useState<Locale>("FR");
   const [isLanguageLoading, setIsLanguageLoading] = useState(true);
 
@@ -45,10 +39,7 @@ export function LanguageProvider({
           setCurrentLanguage(savedLanguage);
         }
       } catch (error) {
-        console.error(
-          "Erreur lors du chargement de la langue :",
-          error
-        );
+        console.error("Erreur lors du chargement de la langue :", error);
       } finally {
         if (isMounted) {
           setIsLanguageLoading(false);
@@ -68,7 +59,7 @@ export function LanguageProvider({
       await saveLanguage(newLanguage);
       setCurrentLanguage(newLanguage);
     },
-    []
+    [],
   );
 
   return (
@@ -89,7 +80,7 @@ export function useLanguage(): LanguageContextType {
 
   if (context === undefined) {
     throw new Error(
-      "useLanguage doit être utilisé à l'intérieur de LanguageProvider."
+      "useLanguage doit être utilisé à l'intérieur de LanguageProvider.",
     );
   }
 

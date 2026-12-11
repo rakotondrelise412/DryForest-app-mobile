@@ -94,7 +94,7 @@ export const styles = StyleSheet.create({
     elevation: 2,
   },
 
-  categoryInfo: {
+  styleInfo: {
     flexDirection: "row",
     alignItems: "center",
     flex: 1,
@@ -114,13 +114,13 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
 
-  categoryName: {
+  styleName: {
     fontSize: 16,
     fontWeight: "bold",
     color: COLORS.primaryDark,
   },
 
-  categoryId: {
+  styleId: {
     fontSize: 12,
     color: COLORS.textPlaceholder,
     marginTop: 4,

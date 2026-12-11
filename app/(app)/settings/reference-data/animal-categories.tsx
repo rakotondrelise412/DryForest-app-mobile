@@ -1,21 +1,15 @@
-
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
 import { router } from "expo-router";
 
 import {
-  View,
-  Text,
-  TouchableOpacity,
+  ActivityIndicator,
   FlatList,
   RefreshControl,
+  Text,
   TextInput,
-  ActivityIndicator,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
@@ -25,18 +19,18 @@ import { useToast } from "@/components/common/ToastProvider";
 import categoryService from "@/services/animal-category.service";
 
 import type {
-  Category,
-  CategoryFormData,
-  CategorySearchResult,
+  ReferenceDataType,
+  ReferenceDataTypeFormData,
+  ReferenceDataTypeSearchResult,
   Locale,
-} from "@/models/animal-category.model";
+} from "@/models/referenceDataType.model";
 
-import CategoryForm from "@/components/settings/CategoryForm";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
 import Pagination from "@/components/common/Pagination";
+import CategoryForm from "@/components/settings/CategoryForm";
 
+import { styles } from "@/assets/css/styles.style";
 import { COLORS } from "@/constants/colors";
-import { styles } from "@/assets/css/categories.style";
 
 import { useLanguage } from "@/hooks/useLanguage";
 
@@ -51,7 +45,7 @@ export default function CategoriesScreen() {
   // ÉTATS
   // ============================================================
 
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<ReferenceDataType[]>([]);
 
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -65,23 +59,23 @@ export default function CategoriesScreen() {
   const [totalElements, setTotalElements] = useState(0);
 
   const [formVisible, setFormVisible] = useState(false);
-  const [selectedCategory, setSelectedCategory] =
-    useState<Category | null>(null);
-
-  const [deleteVisible, setDeleteVisible] = useState(false);
-  const [categoryToDelete, setCategoryToDelete] =
-    useState<Category | null>(null);
-
-  const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(
+  const [selectedCategory, setSelectedCategory] = useState<ReferenceDataType | null>(
     null,
   );
+
+  const [deleteVisible, setDeleteVisible] = useState(false);
+  const [categoryToDelete, setCategoryToDelete] = useState<ReferenceDataType | null>(
+    null,
+  );
+
+  const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // ============================================================
   // LANGUE ACTIVE
   // ============================================================
 
   const getCategoryName = useCallback(
-    (category: Category): string => {
+    (category: ReferenceDataType): string => {
       const translation = category.translations?.find(
         (item) => item.locale === language,
       );
@@ -99,8 +93,7 @@ export default function CategoriesScreen() {
       }
 
       return (
-        category.translations?.find((item) => item.name)?.name ??
-        "Sans nom"
+        category.translations?.find((item) => item.name)?.name ?? "Sans nom"
       );
     },
     [language],
@@ -147,23 +140,17 @@ export default function CategoriesScreen() {
         setLoading(true);
 
         if (debouncedSearch) {
-          // Recherche : POST /api/categories/search
-          const result: CategorySearchResult =
-            await categoryService.search({
-              name: debouncedSearch,
-              page,
-              size: PAGE_SIZE,
-            });
+          const result: ReferenceDataTypeSearchResult = await categoryService.search({
+            name: debouncedSearch,
+            page,
+            size: PAGE_SIZE,
+          });
 
           setCategories(result.content ?? []);
           setTotalPages(result.totalPages);
           setTotalElements(result.totalElements);
         } else {
-          // Liste normale : GET /api/categories
-          const result = await categoryService.findAll(
-            page,
-            PAGE_SIZE,
-          );
+          const result = await categoryService.findAll(page, PAGE_SIZE);
 
           setCategories(result.content ?? []);
           setTotalPages(result.page.totalPages);
@@ -207,11 +194,7 @@ export default function CategoriesScreen() {
   // ============================================================
 
   const handlePageChange = (page: number) => {
-    if (
-      page < 0 ||
-      page >= totalPages ||
-      page === currentPage
-    ) {
+    if (page < 0 || page >= totalPages || page === currentPage) {
       return;
     }
 
@@ -227,7 +210,7 @@ export default function CategoriesScreen() {
     setFormVisible(true);
   };
 
-  const openEditModal = (category: Category) => {
+  const openEditModal = (category: ReferenceDataType) => {
     setSelectedCategory(category);
     setFormVisible(true);
   };
@@ -239,27 +222,18 @@ export default function CategoriesScreen() {
     setSelectedCategory(null);
   };
 
-  const handleSubmit = async (data: CategoryFormData) => {
+  const handleSubmit = async (data: ReferenceDataTypeFormData) => {
     try {
       setSubmitting(true);
 
       if (selectedCategory) {
-        await categoryService.update(
-          selectedCategory.id,
-          data,
-        );
+        await categoryService.update(selectedCategory.id, data);
 
-        showToast(
-          "La catégorie a été modifiée avec succès.",
-          "success",
-        );
+        showToast("La catégorie a été modifiée avec succès.", "success");
       } else {
         await categoryService.create(data);
 
-        showToast(
-          "La catégorie a été créée avec succès.",
-          "success",
-        );
+        showToast("La catégorie a été créée avec succès.", "success");
       }
 
       setFormVisible(false);
@@ -281,7 +255,7 @@ export default function CategoriesScreen() {
   // SUPPRESSION
   // ============================================================
 
-  const openDeleteModal = (category: Category) => {
+  const openDeleteModal = (category: ReferenceDataType) => {
     setCategoryToDelete(category);
     setDeleteVisible(true);
   };
@@ -297,10 +271,7 @@ export default function CategoriesScreen() {
       setDeleteVisible(false);
       setCategoryToDelete(null);
 
-      showToast(
-        "La catégorie a été supprimée avec succès.",
-        "success",
-      );
+      showToast("La catégorie a été supprimée avec succès.", "success");
 
       await loadCategories(currentPage);
     } catch (error: any) {
@@ -318,25 +289,19 @@ export default function CategoriesScreen() {
   // CARTE CATÉGORIE
   // ============================================================
 
-  const renderItem = ({ item }: { item: Category }) => (
+  const renderItem = ({ item }: { item: ReferenceDataType }) => (
     <View style={styles.card}>
-      <View style={styles.categoryInfo}>
+      <View style={styles.styleInfo}>
         <View style={styles.iconContainer}>
-          <Ionicons
-            name="pricetags-outline"
-            size={24}
-            color={COLORS.primary}
-          />
+          <Ionicons name="pricetags-outline" size={24} color={COLORS.primary} />
         </View>
 
         <View style={styles.textContainer}>
-          <Text style={styles.categoryName} numberOfLines={2}>
+          <Text style={styles.styleName} numberOfLines={2}>
             {getCategoryName(item)}
           </Text>
 
-          <Text style={styles.categoryId}>
-            Identifiant : {item.id}
-          </Text>
+          <Text style={styles.styleId}>Identifiant : {item.id}</Text>
         </View>
       </View>
 
@@ -346,11 +311,7 @@ export default function CategoriesScreen() {
           onPress={() => openEditModal(item)}
           accessibilityLabel={`Modifier la catégorie ${getCategoryName(item)}`}
         >
-          <Ionicons
-            name="create-outline"
-            size={20}
-            color={COLORS.primary}
-          />
+          <Ionicons name="create-outline" size={20} color={COLORS.primary} />
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -358,11 +319,7 @@ export default function CategoriesScreen() {
           onPress={() => openDeleteModal(item)}
           accessibilityLabel={`Supprimer la catégorie ${getCategoryName(item)}`}
         >
-          <Ionicons
-            name="trash-outline"
-            size={20}
-            color={COLORS.error}
-          />
+          <Ionicons name="trash-outline" size={20} color={COLORS.error} />
         </TouchableOpacity>
       </View>
     </View>
@@ -377,9 +334,7 @@ export default function CategoriesScreen() {
       {/* RETOUR */}
 
       <TouchableOpacity
-        onPress={() =>
-          router.push("/(app)/settings/reference-data")
-        }
+        onPress={() => router.push("/(app)/settings/reference-data")}
         style={{
           flexDirection: "row",
           alignItems: "center",
@@ -387,11 +342,7 @@ export default function CategoriesScreen() {
         }}
         activeOpacity={0.7}
       >
-        <Ionicons
-          name="arrow-back"
-          size={22}
-          color={COLORS.primary}
-        />
+        <Ionicons name="arrow-back" size={22} color={COLORS.primary} />
 
         <Text
           style={{
@@ -408,9 +359,7 @@ export default function CategoriesScreen() {
 
       <View style={styles.header}>
         <View style={styles.headerInfo}>
-          <Text style={styles.title}>
-            Gestion des catégories
-          </Text>
+          <Text style={styles.title}>Gestion des catégories</Text>
 
           <Text style={styles.subtitle}>
             {totalElements} catégorie(s) enregistrée(s)
@@ -422,11 +371,7 @@ export default function CategoriesScreen() {
           onPress={openCreateModal}
           activeOpacity={0.8}
         >
-          <Ionicons
-            name="add"
-            size={22}
-            color={COLORS.white}
-          />
+          <Ionicons name="add" size={22} color={COLORS.white} />
 
           <Text style={styles.addButtonText}>Ajouter</Text>
         </TouchableOpacity>
@@ -484,11 +429,7 @@ export default function CategoriesScreen() {
           !loading ? (
             <View style={styles.emptyContainer}>
               <Ionicons
-                name={
-                  debouncedSearch
-                    ? "search-outline"
-                    : "pricetags-outline"
-                }
+                name={debouncedSearch ? "search-outline" : "pricetags-outline"}
                 size={50}
                 color={COLORS.primary}
               />
@@ -535,10 +476,7 @@ export default function CategoriesScreen() {
           }}
           pointerEvents="none"
         >
-          <ActivityIndicator
-            size="large"
-            color={COLORS.primary}
-          />
+          <ActivityIndicator size="large" color={COLORS.primary} />
         </View>
       )}
 
@@ -559,9 +497,7 @@ export default function CategoriesScreen() {
         visible={deleteVisible}
         title="Confirmer la suppression"
         message={`Voulez-vous vraiment supprimer la catégorie « ${
-          categoryToDelete
-            ? getCategoryName(categoryToDelete)
-            : ""
+          categoryToDelete ? getCategoryName(categoryToDelete) : ""
         } » ? Cette action est irréversible.`}
         loading={submitting}
         onCancel={() => {

@@ -1,21 +1,20 @@
-
-import { useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
+import { useState } from "react";
+import {
+    ActivityIndicator,
+    Pressable,
+    ScrollView,
+    Text,
+    View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { COLORS } from "@/constants/colors";
-import { useToast } from "@/components/common/ToastProvider";
-import { useLanguage } from "@/hooks/useLanguage";
-import type { Locale } from "@/models/animal-category.model";
 import { styles } from "@/assets/css/language.styles";
+import { useToast } from "@/components/common/ToastProvider";
+import { COLORS } from "@/constants/colors";
+import { useLanguage } from "@/hooks/useLanguage";
+import type { Locale } from "@/models/referenceDataType.model";
 
 interface LanguageOption {
   code: Locale;
@@ -55,9 +54,7 @@ export default function LanguageScreen() {
 
   const [isSaving, setIsSaving] = useState(false);
 
-  const handleLanguageChange = async (
-    newLanguage: Locale
-  ): Promise<void> => {
+  const handleLanguageChange = async (newLanguage: Locale): Promise<void> => {
     if (newLanguage === language || isSaving) {
       return;
     }
@@ -67,14 +64,11 @@ export default function LanguageScreen() {
 
       await setLanguage(newLanguage);
     } catch (error) {
-      console.error(
-        "Erreur lors du changement de langue :",
-        error
-      );
+      console.error("Erreur lors du changement de langue :", error);
 
       showToast(
         "Impossible d'enregistrer la langue sélectionnée. Veuillez réessayer.",
-        "error"
+        "error",
       );
     } finally {
       setIsSaving(false);
@@ -82,10 +76,7 @@ export default function LanguageScreen() {
   };
 
   return (
-    <SafeAreaView
-      style={styles.container}
-      edges={["top", "bottom"]}
-    >
+    <SafeAreaView style={styles.container} edges={["top", "bottom"]}>
       {/* En-tête */}
       <View style={styles.header}>
         <Pressable
@@ -94,17 +85,11 @@ export default function LanguageScreen() {
           accessibilityRole="button"
           accessibilityLabel="Retour"
         >
-          <Ionicons
-            name="arrow-back"
-            size={23}
-            color={COLORS.text}
-          />
+          <Ionicons name="arrow-back" size={23} color={COLORS.text} />
         </Pressable>
 
         <View style={styles.headerContent}>
-          <Text style={styles.headerTitle}>
-            Langue de l'application
-          </Text>
+          <Text style={styles.headerTitle}>Langue de l'application</Text>
 
           <Text style={styles.headerSubtitle}>
             Choisissez votre langue préférée
@@ -119,36 +104,23 @@ export default function LanguageScreen() {
         {/* Langue actuelle */}
         <View style={styles.currentLanguageCard}>
           <View style={styles.currentLanguageIcon}>
-            <Ionicons
-              name="language"
-              size={25}
-              color={COLORS.primary}
-            />
+            <Ionicons name="language" size={25} color={COLORS.primary} />
           </View>
 
           <View style={styles.currentLanguageInfo}>
-            <Text style={styles.currentLanguageLabel}>
-              Langue actuelle
-            </Text>
+            <Text style={styles.currentLanguageLabel}>Langue actuelle</Text>
 
             <Text style={styles.currentLanguageValue}>
-              {LANGUAGES.find(
-                (item) => item.code === language
-              )?.nativeName ?? "Français"}
+              {LANGUAGES.find((item) => item.code === language)?.nativeName ??
+                "Français"}
             </Text>
           </View>
 
-          <Ionicons
-            name="checkmark-circle"
-            size={25}
-            color={COLORS.primary}
-          />
+          <Ionicons name="checkmark-circle" size={25} color={COLORS.primary} />
         </View>
 
         {/* Liste des langues */}
-        <Text style={styles.sectionTitle}>
-          Sélectionner une langue
-        </Text>
+        <Text style={styles.sectionTitle}>Sélectionner une langue</Text>
 
         <View style={styles.languageList}>
           {LANGUAGES.map((item) => {
@@ -161,9 +133,7 @@ export default function LanguageScreen() {
                   styles.languageCard,
                   isSelected && styles.selectedLanguageCard,
                 ]}
-                onPress={() =>
-                  handleLanguageChange(item.code)
-                }
+                onPress={() => handleLanguageChange(item.code)}
                 disabled={isSaving}
                 accessibilityRole="button"
                 accessibilityState={{
@@ -171,9 +141,7 @@ export default function LanguageScreen() {
                   disabled: isSaving,
                 }}
               >
-                <Text style={styles.flag}>
-                  {item.flag}
-                </Text>
+                <Text style={styles.flag}>{item.flag}</Text>
 
                 <View style={styles.languageInfo}>
                   <Text
@@ -207,10 +175,7 @@ export default function LanguageScreen() {
         {/* Indicateur de sauvegarde */}
         {isSaving && (
           <View style={styles.savingContainer}>
-            <ActivityIndicator
-              size="small"
-              color={COLORS.primary}
-            />
+            <ActivityIndicator size="small" color={COLORS.primary} />
 
             <Text style={styles.savingText}>
               Enregistrement de la langue...
@@ -227,9 +192,8 @@ export default function LanguageScreen() {
           />
 
           <Text style={styles.infoText}>
-            Votre choix sera automatiquement enregistré.
-            Vous conserverez cette langue même après avoir
-            fermé l'application ou vous être déconnecté.
+            Votre choix sera automatiquement enregistré. Vous conserverez cette
+            langue même après avoir fermé l'application ou vous être déconnecté.
           </Text>
         </View>
       </ScrollView>

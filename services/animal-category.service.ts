@@ -1,37 +1,26 @@
-
 import { api } from "./api";
 
 import type {
-  Category,
-  CategoryFormData,
-  CategoryGetAllResult,
-  CategorySearchQuery,
-  CategorySearchResult,
-} from "@/models/animal-category.model";
+    ReferenceDataType,
+    ReferenceDataTypeFormData,
+    ReferenceDataTypeGetAllResult,
+    ReferenceDataTypeSearchQuery,
+    ReferenceDataTypeSearchResult,
+} from "@/models/referenceDataType.model";
 
 const BASE_URL = "/api/categories";
 
 const categoryService = {
-  
-  findAll: async (
-    page = 0,
-    size = 10,
-  ): Promise<CategoryGetAllResult> => {
-    const response = await api.get<CategoryGetAllResult>(
-      BASE_URL,
-      {
-        params: { page, size },
-      },
-    );
+  findAll: async (page = 0, size = 10): Promise<ReferenceDataTypeGetAllResult> => {
+    const response = await api.get<ReferenceDataTypeGetAllResult>(BASE_URL, {
+      params: { page, size },
+    });
 
     return response.data;
   },
 
-  
-  search: async (
-    query: CategorySearchQuery,
-  ): Promise<CategorySearchResult> => {
-    const response = await api.post<CategorySearchResult>(
+  search: async (query: ReferenceDataTypeSearchQuery): Promise<ReferenceDataTypeSearchResult> => {
+    const response = await api.post<ReferenceDataTypeSearchResult>(
       `${BASE_URL}/search`,
       query,
     );
@@ -39,40 +28,24 @@ const categoryService = {
     return response.data;
   },
 
-  findById: async (id: number): Promise<Category> => {
-    const response = await api.get<Category>(
-      `${BASE_URL}/${id}`,
-    );
+  findById: async (id: number): Promise<ReferenceDataType> => {
+    const response = await api.get<ReferenceDataType>(`${BASE_URL}/${id}`);
 
     return response.data;
   },
 
- 
-  create: async (
-    data: CategoryFormData,
-  ): Promise<Category> => {
-    const response = await api.post<Category>(
-      BASE_URL,
-      data,
-    );
+  create: async (data: ReferenceDataTypeFormData): Promise<ReferenceDataType> => {
+    const response = await api.post<ReferenceDataType>(BASE_URL, data);
 
     return response.data;
   },
 
-  
-  update: async (
-    id: number,
-    data: CategoryFormData,
-  ): Promise<Category> => {
-    const response = await api.put<Category>(
-      `${BASE_URL}/${id}`,
-      data,
-    );
+  update: async (id: number, data: ReferenceDataTypeFormData): Promise<ReferenceDataType> => {
+    const response = await api.put<ReferenceDataType>(`${BASE_URL}/${id}`, data);
 
     return response.data;
   },
 
-  
   remove: async (id: number): Promise<void> => {
     await api.delete(`${BASE_URL}/${id}`);
   },

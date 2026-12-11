@@ -1,7 +1,7 @@
 
 export type Locale = "FR" | "MG" | "EN";
 
-export interface CategoryTranslation {
+export interface ReferenceDataTypeTranslation {
   id?: number;
   locale: Locale;
   name: string;
@@ -9,20 +9,20 @@ export interface CategoryTranslation {
   updatedAt?: string;
 }
 
-export interface Category {
+export interface ReferenceDataType {
   id: number;
-  translations: CategoryTranslation[];
+  translations: ReferenceDataTypeTranslation[];
   createdAt?: string;
   updatedAt?: string;
 }
 
-export interface CategoryFormData {
-  translations: CategoryTranslation[];
+export interface ReferenceDataTypeFormData {
+  translations: ReferenceDataTypeTranslation[];
 }
 
 
-export interface CategoryGetAllResult {
-  content: Category[];
+export interface ReferenceDataTypeGetAllResult {
+  content: ReferenceDataType[];
   page: {
     size: number;
     number: number;
@@ -32,8 +32,8 @@ export interface CategoryGetAllResult {
 }
 
 
-export interface CategorySearchResult {
-  content: Category[];
+export interface ReferenceDataTypeSearchResult {
+  content: ReferenceDataType[];
   totalElements: number;
   totalPages: number;
   pageNumber: number;
@@ -43,7 +43,7 @@ export interface CategorySearchResult {
 }
 
 
-export interface CategorySearchQuery {
+export interface ReferenceDataTypeSearchQuery {
   name: string;
   page: number;
   size: number;

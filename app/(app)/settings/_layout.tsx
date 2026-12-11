@@ -17,8 +17,6 @@ const SCREEN_TITLES: Record<string, string> = {
   language: "Langue de l'application",
   synchronization: "Synchronisation",
   "reference-data/index": "Données de référence",
-  "reference-data/roles": "Rôles",
-  "reference-data/genders": "Genres",
   "reference-data/species-types": "Types d'espèces",
   "reference-data/severities": "Gravités",
   "reference-data/zone-types": "Types de zone",
@@ -62,7 +60,7 @@ export default function SettingsLayout() {
         drawerLabelStyle: styles.drawerLabel,
       }}
     >
-      {/* Paramètres généraux */}
+      
       <Drawer.Screen
         name="index"
         options={{
@@ -74,7 +72,6 @@ export default function SettingsLayout() {
         }}
       />
 
-      {/* Profil utilisateur */}
       <Drawer.Screen
         name="profile"
         options={{
@@ -90,7 +87,6 @@ export default function SettingsLayout() {
         }}
       />
 
-      {/* Sécurité */}
       <Drawer.Screen
         name="security"
         options={{
@@ -102,7 +98,6 @@ export default function SettingsLayout() {
         }}
       />
 
-      {/* Langue */}
       <Drawer.Screen
         name="language"
         options={{
@@ -114,7 +109,6 @@ export default function SettingsLayout() {
         }}
       />
 
-      {/* Synchronisation */}
       <Drawer.Screen
         name="synchronization"
         options={{
@@ -126,7 +120,6 @@ export default function SettingsLayout() {
         }}
       />
 
-      {/* Menu des données de référence */}
       <Drawer.Screen
         name="reference-data/index"
         options={{
@@ -138,25 +131,7 @@ export default function SettingsLayout() {
         }}
       />
 
-      {/* Référentiel des rôles */}
-      <Drawer.Screen
-        name="reference-data/roles"
-        options={{
-          title: "Rôles",
-          drawerItemStyle: { display: "none" },
-        }}
-      />
 
-      {/* Référentiel des genres */}
-      <Drawer.Screen
-        name="reference-data/genders"
-        options={{
-          title: "Genres",
-          drawerItemStyle: { display: "none" },
-        }}
-      />
-
-      {/* Référentiel des types d'espèces */}
       <Drawer.Screen
         name="reference-data/species-types"
         options={{
@@ -165,7 +140,6 @@ export default function SettingsLayout() {
         }}
       />
 
-      {/* Référentiel des gravités */}
       <Drawer.Screen
         name="reference-data/severities"
         options={{
@@ -174,7 +148,6 @@ export default function SettingsLayout() {
         }}
       />
 
-      {/* Référentiel des types de zone */}
       <Drawer.Screen
         name="reference-data/zone-types"
         options={{
@@ -183,7 +156,6 @@ export default function SettingsLayout() {
         }}
       />
 
-      {/* Référentiel des types d'incident */}
       <Drawer.Screen
         name="reference-data/incident-types"
         options={{
@@ -192,7 +164,6 @@ export default function SettingsLayout() {
         }}
       />
 
-      {/* Référentiel des types d'observation */}
       <Drawer.Screen
         name="reference-data/observation-types"
         options={{
@@ -201,7 +172,6 @@ export default function SettingsLayout() {
         }}
       />
 
-      {/* Référentiel des catégories d'animaux */}
       <Drawer.Screen
         name="reference-data/animal-categories"
         options={{

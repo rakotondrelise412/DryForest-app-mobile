@@ -1,7 +1,6 @@
-
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-import type { Locale } from "@/models/animal-category.model";
+import type { Locale } from "@/models/referenceDataType.model";
 
 const TOKEN_KEY = "access_token";
 const LANGUAGE_KEY = "app_language";
@@ -57,9 +56,7 @@ export const removeToken = async (): Promise<void> => {
 // LANGUE DE L'APPLICATION
 // ============================================================
 
-export const saveLanguage = async (
-  language: Locale
-): Promise<void> => {
+export const saveLanguage = async (language: Locale): Promise<void> => {
   await AsyncStorage.setItem(LANGUAGE_KEY, language);
 };
 

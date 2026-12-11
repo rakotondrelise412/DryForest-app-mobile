@@ -1,33 +1,32 @@
-
 import React, { useEffect, useState } from "react";
 
 import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  ActivityIndicator,
-  ScrollView,
+    ActivityIndicator,
+    ScrollView,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from "react-native";
 
 import FormModal from "@/components/common/FormModal";
 
 import type {
-  Category,
-  CategoryFormData,
-  Locale,
-} from "@/models/animal-category.model";
+    ReferenceDataType,
+    ReferenceDataTypeFormData,
+    Locale,
+} from "@/models/referenceDataType.model";
 
-import { styles } from "@/assets/css/categoryForm.style";
+import { styles } from "@/assets/css/cssForm.style";
 import { COLORS } from "@/constants/colors";
 
 interface CategoryFormProps {
   visible: boolean;
-  category: Category | null;
+  category: ReferenceDataType | null;
   loading: boolean;
   language: Locale;
   onClose: () => void;
-  onSubmit: (data: CategoryFormData) => void;
+  onSubmit: (data: ReferenceDataTypeFormData) => void;
 }
 
 const LANGUAGES: {
@@ -142,11 +141,7 @@ export default function CategoryForm({
   return (
     <FormModal
       visible={visible}
-      title={
-        isEditing
-          ? "Modifier la catégorie"
-          : "Créer une catégorie"
-      }
+      title={isEditing ? "Modifier la catégorie" : "Créer une catégorie"}
       onClose={onClose}
     >
       <ScrollView
@@ -164,14 +159,10 @@ export default function CategoryForm({
               <TextInput
                 style={[
                   styles.input,
-                  error && locale === "FR"
-                    ? styles.inputError
-                    : undefined,
+                  error && locale === "FR" ? styles.inputError : undefined,
                 ]}
                 value={names[locale]}
-                onChangeText={(value) =>
-                  handleNameChange(locale, value)
-                }
+                onChangeText={(value) => handleNameChange(locale, value)}
                 placeholder={`Nom en ${label.toLowerCase()}`}
                 placeholderTextColor={COLORS.textPlaceholder}
                 autoCapitalize="sentences"
@@ -180,15 +171,10 @@ export default function CategoryForm({
             </View>
           ))}
 
-          {!!error && (
-            <Text style={styles.errorText}>{error}</Text>
-          )}
+          {!!error && <Text style={styles.errorText}>{error}</Text>}
 
           <TouchableOpacity
-            style={[
-              styles.submitButton,
-              loading && styles.disabled,
-            ]}
+            style={[styles.submitButton, loading && styles.disabled]}
             onPress={handleSubmit}
             disabled={loading}
             activeOpacity={0.8}

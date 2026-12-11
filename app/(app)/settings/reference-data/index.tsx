@@ -19,18 +19,7 @@ interface ReferenceItem {
 }
 
 const REFERENCE_ITEMS: ReferenceItem[] = [
-  {
-    title: "Rôles",
-    description: "Gestion des rôles et autorisations",
-    icon: "shield-checkmark-outline",
-    route: "/(app)/settings/reference-data/roles",
-  },
-  {
-    title: "Genres",
-    description: "Gestion des genres",
-    icon: "people-outline",
-    route: "/(app)/settings/reference-data/genders",
-  },
+    
   {
     title: "Types d'espèces",
     description: "Gestion des types d'espèces",
