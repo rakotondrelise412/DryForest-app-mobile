@@ -44,7 +44,9 @@ export interface ReferenceDataTypeSearchResult {
 
 
 export interface ReferenceDataTypeSearchQuery {
-  name: string;
+   id?: number;
+  name?: string;
+  translationName?: string;
   page: number;
   size: number;
 }
